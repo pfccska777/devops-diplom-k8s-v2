@@ -1,0 +1,52 @@
+# Monitoring images mirrored to Yandex Container Registry
+
+prometheus:
+  prometheusSpec:
+    image:
+      registry: cr.yandex
+      repository: crp8ni2f7tjdfkfar9co/monitoring-prometheus
+      tag: v3.16.0-distroless
+
+alertmanager:
+  alertmanagerSpec:
+    image:
+      registry: cr.yandex
+      repository: crp8ni2f7tjdfkfar9co/monitoring-alertmanager
+      tag: v0.35.1
+
+prometheusOperator:
+  image:
+    registry: cr.yandex
+    repository: crp8ni2f7tjdfkfar9co/monitoring-operator
+    tag: v0.95.2
+
+  prometheusConfigReloader:
+    image:
+      registry: cr.yandex
+      repository: crp8ni2f7tjdfkfar9co/monitoring-config-reloader
+      tag: v0.95.2
+
+  admissionWebhooks:
+    patch:
+      image:
+        registry: cr.yandex
+        repository: crp8ni2f7tjdfkfar9co/monitoring-webhook-certgen
+        tag: 1.11.1
+
+prometheus-node-exporter:
+  image:
+    registry: cr.yandex
+    repository: crp8ni2f7tjdfkfar9co/monitoring-node-exporter
+    tag: v1.13.1
+
+grafana:
+  image:
+    registry: cr.yandex
+    repository: crp8ni2f7tjdfkfar9co/monitoring-grafana
+    tag: 13.3.2-distroless
+
+  sidecar:
+    image:
+      registry: cr.yandex
+      repository: crp8ni2f7tjdfkfar9co/monitoring-sidecar
+      tag: 2.14.3
