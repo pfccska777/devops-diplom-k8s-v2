@@ -19,23 +19,25 @@ providers:
   kubernetesIngress:
     enabled: true
 
-# HTTP port 80
+# Public HTTP port 80
 ports:
   web:
     expose:
       default: true
     exposedPort: 80
+    nodePort: 30080
 
   websecure:
     expose:
       default: false
 
-# Internal service - no paid load balancer yet
+# One public Yandex Network Load Balancer
 service:
   spec:
-    type: ClusterIP
+    type: LoadBalancer
+    externalTrafficPolicy: Local
 
-# Resource limits for our small Kubernetes cluster
+# Resource limits
 resources:
   requests:
     cpu: 50m
@@ -44,7 +46,7 @@ resources:
     cpu: 300m
     memory: 256Mi
 
-# Do not expose the Traefik admin dashboard
+# Disable public Traefik dashboard
 ingressRoute:
   dashboard:
     enabled: false
