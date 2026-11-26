@@ -1,0 +1,8 @@
+grafana:
+  persistence:
+    enabled: true
+    type: pvc
+    existingClaim: grafana-data
+
+  initChownData:
+    enabled: false
