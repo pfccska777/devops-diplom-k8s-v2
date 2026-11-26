@@ -1,0 +1,29 @@
+# cert-manager v1.21.3
+# Images are mirrored to Yandex Container Registry
+
+crds:
+  enabled: true
+
+image:
+  repository: cr.yandex/crp8ni2f7tjdfkfar9co/cert-manager-controller
+  tag: v1.21.3
+
+webhook:
+  image:
+    repository: cr.yandex/crp8ni2f7tjdfkfar9co/cert-manager-webhook
+    tag: v1.21.3
+
+cainjector:
+  image:
+    repository: cr.yandex/crp8ni2f7tjdfkfar9co/cert-manager-cainjector
+    tag: v1.21.3
+
+startupapicheck:
+  image:
+    repository: cr.yandex/crp8ni2f7tjdfkfar9co/cert-manager-startupapicheck
+    tag: v1.21.3
+
+acmesolver:
+  image:
+    repository: cr.yandex/crp8ni2f7tjdfkfar9co/cert-manager-acmesolver
+    tag: v1.21.3

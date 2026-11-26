@@ -1,0 +1,7 @@
+# Enable HTTPS entrypoint for Traefik
+
+ports:
+  websecure:
+    expose:
+      default: true
+    exposedPort: 443
