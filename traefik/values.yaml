@@ -1,0 +1,50 @@
+# Traefik configuration for Netology DevOps Diploma
+# Helm chart version: 43.0.0
+# Traefik version: v3.8.0
+
+image:
+  registry: cr.yandex
+  repository: crp8ni2f7tjdfkfar9co/traefik
+  tag: v3.8.0
+
+deployment:
+  replicas: 1
+
+# Kubernetes Ingress controller
+ingressClass:
+  enabled: true
+  isDefaultClass: false
+
+providers:
+  kubernetesIngress:
+    enabled: true
+
+# HTTP port 80
+ports:
+  web:
+    expose:
+      default: true
+    exposedPort: 80
+
+  websecure:
+    expose:
+      default: false
+
+# Internal service - no paid load balancer yet
+service:
+  spec:
+    type: ClusterIP
+
+# Resource limits for our small Kubernetes cluster
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+# Do not expose the Traefik admin dashboard
+ingressRoute:
+  dashboard:
+    enabled: false
