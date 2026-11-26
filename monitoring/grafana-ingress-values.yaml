@@ -1,0 +1,13 @@
+grafana:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    path: /grafana
+    pathType: Prefix
+    hosts:
+      - ""
+
+  grafana.ini:
+    server:
+      root_url: http://84.252.129.44/grafana/
+      serve_from_sub_path: true
