@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: diplom-nginx
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: diplom-nginx
+
+  template:
+    metadata:
+      labels:
+        app: diplom-nginx
+
+    spec:
+      containers:
+        - name: nginx
+
+          image: cr.yandex/crp8ni2f7tjdfkfar9co/diplom-nginx:latest
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80
+
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "32Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
