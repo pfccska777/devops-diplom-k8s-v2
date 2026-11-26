@@ -1,0 +1,46 @@
+# Flux CD: минимальная конфигурация для дипломного проекта
+
+# Служебный образ для проверки установки
+cli:
+  image: cr.yandex/crp8ni2f7tjdfkfar9co/flux-cli
+  tag: v2.10.0
+
+# Получает конфигурацию из GitHub
+sourceController:
+  create: true
+  image: cr.yandex/crp8ni2f7tjdfkfar9co/flux-source-controller
+  tag: v1.10.1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+
+# Применяет изменения в Kubernetes
+kustomizeController:
+  create: true
+  image: cr.yandex/crp8ni2f7tjdfkfar9co/flux-kustomize-controller
+  tag: v1.10.1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+
+# Отключаем ненужные контроллеры
+helmController:
+  create: false
+
+notificationController:
+  create: false
+
+imageAutomationController:
+  create: false
+
+imageReflectionController:
+  create: false
+
+sourceWatcher:
+  create: false

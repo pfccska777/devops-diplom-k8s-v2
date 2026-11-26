@@ -1,0 +1,32 @@
+# Источник конфигурации Kubernetes в GitHub
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: diplom-k8s
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/pfccska777/devops-diplom-k8s.git
+  ref:
+    branch: main
+
+---
+# Автоматическое применение конфигурации приложения
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: diplom-app
+  namespace: flux-system
+spec:
+  interval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: diplom-k8s
+
+  path: ./
+  targetNamespace: default
+
+  # На первом этапе не разрешаем Flux удалять ресурсы
+  prune: false
+
+  timeout: 2m
