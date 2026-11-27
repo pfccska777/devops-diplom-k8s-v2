@@ -6,7 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1m
-  url: https://github.com/pfccska777/devops-diplom-k8s.git
+  url: https://github.com/pfccska777/devops-diplom-k8s-v2.git
   ref:
     branch: main
 
