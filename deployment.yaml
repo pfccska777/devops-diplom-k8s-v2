@@ -20,7 +20,7 @@ spec:
       containers:
         - name: nginx
 
-          image: cr.yandex/crp8ni2f7tjdfkfar9co/diplom-nginx:v1.0.1
+          image: cr.yandex/crp8ni2f7tjdfkfar9co/diplom-nginx:v1.0.2
 
           imagePullPolicy: Always
 
