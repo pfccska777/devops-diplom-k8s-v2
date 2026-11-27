@@ -6,8 +6,8 @@
 
 ## Репозитории проекта
 
-- Infrastructure: https://github.com/pfccska777/devops-diplom-infrastructure
-- Application: https://github.com/pfccska777/devops-diplom-app
+- Infrastructure: https://github.com/pfccska777/devops-diplom-infrastructure-v2
+- Application: https://github.com/pfccska777/devops-diplom-app-v2
 - Kubernetes: https://github.com/pfccska777/devops-diplom-k8s-v2
 
 ## 1. Архитектура
@@ -227,7 +227,7 @@ kubectl get kustomizations.kustomize.toolkit.fluxcd.io -A
 автоматического развёртывания и CI/CD
 находятся в репозитории инфраструктуры:
 
-https://github.com/pfccska777/devops-diplom-infrastructure/tree/main/screenshots
+https://github.com/pfccska777/devops-diplom-infrastructure-v2/tree/main/screenshots
 
 Публичная доступность сервисов может зависеть
 от сети, из которой выполняется проверка.
